@@ -1,0 +1,47 @@
+% ============================================================
+% CHAPTER 1: INTRODUCTION
+% ============================================================
+\chapter{Introduction}
+\label{chap:introduction}
+
+\begin{multicols}{2}
+
+The rapid proliferation of generative AI has been dominated by cloud-hosted infrastructure. Text-to-image systems such as \tool{DALL-E}, \tool{Midjourney}, and \tool{Stable Diffusion API} endpoints process millions of daily requests on server-grade hardware, consuming substantial energy and transmitting sensitive user prompts to remote data centres (Strubell et al., 2019; Patterson et al., 2021). At population scale, this represents a significant and growing environmental burden directly addressed by the \focus{Green AI} movement (Schwartz et al., 2020).
+
+Concurrently, open-source text-to-image architectures -- most notably \tool{Stable Diffusion 1.5} (Rombach et al., 2022) -- have made high-quality generative inference theoretically deployable on consumer hardware. However, the practical viability of this deployment on budget-tier devices remains empirically uncharacterised. The prevailing assumption within the research community is that consumer GPUs constrained to \data{4.0~GB} of VRAM are insufficient for sustained generative workloads, effectively restricting private, offline image generation to users with high-end hardware or paid cloud access.
+
+This assumption has critical implications. An estimated several hundred million consumer laptops globally operate within this exact VRAM class, representing a large population of devices whose generative AI capability remains unexplored. Existing SD benchmarks focus exclusively on high-end GPUs such as the \tool{RTX 3090}, \tool{A100}, and \tool{RTX 4090} (Lambda Labs, 2023; Walton, 2023), providing no empirical data on the performance, energy efficiency, or thermal behaviour of sustained diffusion inference on \data{4.0~GB} VRAM hardware.
+
+\section{Research Objectives and Hypotheses}
+\label{sec:objectives}
+
+This study specifically fills that gap. We benchmark three fine-tuned \tool{Stable Diffusion 1.5} variants on an \tool{NVIDIA RTX 3050} (\data{4.0~GB} VRAM). The complete evaluation is structured around one primary research question and three testable hypotheses.
+
+\textbf{Primary Research Question (PQR):} Can we generate moderate-quality images using fine-tuned \tool{SD~1.5} models on consumer-level laptop-mobile GPUs (\tool{RTX~3050}, \data{4.0~GB} VRAM) without any cloud dependency? What is the impact on performance, energy consumption, and thermals during hours of continuous generation?
+
+\textbf{H1 (Hardware Feasibility):} \data{512$\times$512} resolution inference is feasible within the \data{4.0~GB} constraint, but resolutions at or above \data{768$\times$768} will exceed hardware memory limits and result in \focus{out-of-memory failures}.
+
+\textbf{H2 (Energy Optimisation):} Inference step counts beyond \data{25} yield negligible improvements in output quality relative to their proportional increase in energy consumption, establishing a \focus{Pareto-optimal configuration} below the community default of \data{30} steps.
+
+\textbf{H3 (Thermal Viability):} Continuous \data{30}-minute generative inference will induce measurable \focus{thermal throttling} on the \tool{RTX 3050} Laptop GPU, resulting in significant generation time degradation.
+
+\section{Contributions}
+\label{sec:contributions}
+
+This report makes the following contributions:
+
+\begin{itemize}
+    \item The first empirical characterisation of sustained \tool{Stable Diffusion 1.5} inference on a \data{4.0~GB} VRAM consumer laptop GPU, establishing concrete performance and memory boundaries.
+
+    \item A novel per-image energy metric ($E_\text{image} = P_\text{avg} \times t_\text{gen} / 3600$~Wh) applied across six benchmark dimensions, providing the first \focus{Green AI} energy profile for on-device diffusion inference.
+
+    \item Empirical identification of a Pareto-optimal inference configuration (\data{25} steps, CFG~\data{5.0}) that reduces energy cost by \data{2.4$\times$} versus the community default with no measurable quality loss.
+
+    \item Rejection of the \focus{thermal throttling} hypothesis -- demonstrating that the \tool{RTX~3050} Laptop GPU sustains \data{246} continuous generations at thermal equilibrium without performance degradation.
+
+    \item A cross-model analysis of prompt complexity, negative conditioning, and scene coherence across three fine-tuned \tool{SD~1.5} variants, revealing model-specific sensitivities undocumented in existing literature.
+
+    \item A two-semester research narrative connecting on-device text AI (\tool{SLM} benchmarking, 7th semester) to on-device image AI (\tool{SD 1.5}, 8th semester) through the same \focus{Green AI} and privacy-preservation thread.
+\end{itemize}
+
+\end{multicols}

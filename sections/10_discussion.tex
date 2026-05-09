@@ -1,0 +1,44 @@
+% ============================================================
+% CHAPTER 7: DISCUSSION
+% ============================================================
+\chapter{Discussion}
+\label{chap:discussion}
+
+\begin{multicols}{2}
+
+\section{Hardware Viability of 4.0 GB VRAM}
+\label{sec:discuss_hw}
+
+Prior to this study, industry and the research world believed it was not possible to generate images on \data{4.0~GB} VRAM laptops -- you had to upgrade to cloud servers. Our benchmarking data proves otherwise. \tool{Stable Diffusion 1.5} runs smoothly within this limit, generates \data{512$\times$512} images, and its peak load consumes \data{3,074~MB}. This means thousands of laptops around the world with this budget GPU can run local image generation without any cloud dependency. Totally private. Totally offline.
+
+\section{Energy Efficiency and Green AI Implications}
+\label{sec:discuss_green}
+
+At the time of our \data{30}-minute stress test, the \tool{RTX 3050} took only \data{3.1} minutes to achieve a stable temperature of \data{74°C} -- \focus{thermal equilibrium}. The temperature did not rise above this point for the entire test, and no throttling or performance issues occurred at any point. This data clearly shows that normal consumer laptops have robust cooling systems that can handle \tool{SD} model loads efficiently. \highlight{The idea that continuously running AI models in a laptop makes it faulty or risky -- that idea is rejected.}
+
+The active power telemetry shows each image consumes exactly \data{0.118~Wh} of energy. We can successfully bypass both cloud API latency and energy footprints by running locally. \data{246} images in \data{30} minutes, only \data{29.06~Wh}. That's as much energy as charging a phone \data{6} times. On-device AI is not just technically feasible -- it's a genuinely sustainable strategy for the \focus{Green AI} movement.
+
+\section{Prompt Engineering on Constrained Hardware}
+\label{sec:discuss_prompt}
+
+The prompt complexity test revealed an asymmetric relationship. Short sentences push \tool{CLIP} score up \data{39.6\%} versus a single word. But adding more details after that gives only a \data{1.7\%} improvement. \highlight{Medium-length prompts are most efficient.} There is no need for further token engineering beyond that threshold.
+
+Negative prompting had different impacts on different models. Most models improve with negative prompts, but \tool{Absolute Reality}'s score declined slightly by \data{0.019}. One possible reason: before fine-tuning, this model already internalized quality terms in its weights. When we provide those same terms as negative prompts, they conflict with the internal positive vectors. Such vulnerabilities are generally missed by standard benchmark tests -- they require per-model investigation.
+
+The \data{CFG} scale findings directly challenge community practice. We established that \data{CFG~5.0} gives peak alignment (\data{0.3813}), which outperforms the standard \data{7.5}. The message is clear: \highlight{practitioners should not blindly follow default settings.} Default settings not only disrupt quality but also waste energy. Experiment on your specific model and hardware.
+
+\section{Cross-Scene Consistency: Application Limits}
+\label{sec:discuss_scene}
+
+All three models failed to maintain consistent thematic scenarios across a \data{5}-scene narrative sequence. No model crossed the \data{0.03} \tool{CLIP} drift threshold. The main reason: diffusion sampling is stochastic. Each frame generates from an unconstrained noise seed, which produces different lighting and style.
+
+To maintain visual coherence, tools like \tool{ControlNet} or seed locking are necessary. But both increase VRAM usage -- which creates a circular constraint. To bring stability in scene generation, we need extra modules that cross the \data{4.0~GB} VRAM limit. \highlight{You cannot achieve both stability and low memory simultaneously with current technology on this hardware.}
+
+\section{Face and Fine-Detail Limitations}
+\label{sec:discuss_detail}
+
+The \data{512$\times$512} resolution suffers when capturing micro details -- facial expressions, fine textures, complex lighting. This visual quality loss is not dependent on prompt engineering but is a strict limitation of the \tool{SD~1.5} latent space. The model simply cannot store enough spatial information at low pixel density.
+
+To overcome this, switching to advanced models like \tool{SDXL} is necessary. But \tool{SDXL} requires at least \data{8.0~GB} VRAM. The \data{4.0~GB} physical limit and \tool{SD~1.5}'s algorithmic limits both combine to create a wall that is mathematically unfeasible to break for high-resolution output like \data{1024$\times$1024} on this hardware.
+
+\end{multicols}

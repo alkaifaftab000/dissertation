@@ -1,0 +1,60 @@
+% ============================================================
+% CHAPTER 2: IDENTIFIED PROBLEM AND RESEARCH GAPS
+% ============================================================
+\chapter{Identified Problem and Research Gaps}
+\label{chap:problem_gaps}
+
+\begin{multicols}{2}
+
+\section{Cloud-Based Generative AI: The Energy Problem}
+\label{sec:cloud_energy}
+
+The generative AI boom is heavily dependent on high-performance cloud infrastructure. There are already substantial studies on the environmental impact of cloud-based \tool{LLMs} (text models). Recent work (Fayyaz et al., 2024) clearly proves that visual generative models (text-to-image) fundamentally consume more energy than language models (text-to-text). Among generative architectures -- autoregressive models, \tool{GANs}, and diffusion models -- diffusion models perform exceptionally well due to their iterative denoising process and high-dimensional spatial feature extraction. Both are power-intensive and computationally expensive.
+
+Based on empirical benchmarking, generating one single high-fidelity image on the cloud has a high energy cost -- approximately \data{0.01} to \data{0.05~kWh}. This cost increases non-linearly when we increase resolution or inference steps (Fayyaz et al., 2024; Luo et al., 2024). As modern models like \tool{Midjourney}, \tool{DALL-E}, and \tool{Google Imagen} handle millions of queries daily, the power draw per image creates a massive environmental burden.
+
+The ICT sector already contributes \data{3--4\%} of global carbon emissions (IEA, 2022). To curb this exponential energy trend, researchers are adopting \focus{Green AI} -- an approach that demands focus not only on AI research accuracy (so-called \highlight{Red AI}) but also on resource efficiency and cost-minimization strategies (Schwartz et al., 2020).
+
+\section{Privacy and Data Sovereignty in Generative AI}
+\label{sec:privacy}
+
+When we use AI from the cloud, such as Vision Models or \focus{AI-as-a-Service} (AaaS), we face major privacy problems that can break user trust and leave personal data vulnerable.
+
+\subsection{Surveillance and Uncontrolled Data Collection}
+
+Current literature mostly focuses on text-based PII leakage (emails, passwords, API keys). However, cloud-based image generation (\tool{Midjourney}, \tool{DALL-E}, \tool{Google Imagen}) introduces a new and more invasive surveillance vector. Users don't only input text prompts -- they also provide image-to-image translations and highly sensitive inputs like personal portraits, private medical scans, and proprietary architectural blueprints for \tool{ControlNet} conditioning. These assets upload directly to remote data centers, creating high risk of third-party surveillance and data breaches.
+
+\subsection{Leakage and Memorization}
+
+Apart from surveillance, latent diffusion architecture has one more fundamental vulnerability: \focus{training data memorization}. Carlini et al. (2023) proved this empirically. Diffusion models accidentally memorize exact visual representations from their massive pre-training datasets. If someone provides specific text prompts, the model can regenerate exact copyrighted artworks, licensed watermarks (\tool{Getty Images}), and unconsented biometric data with pixel-perfect detail. This creates severe legal and ethical liabilities.
+
+\subsection{The Imperative for Local Deployment}
+
+Given these extreme privacy vulnerabilities, maintaining \focus{Data Sovereignty} has only one reliable mitigation strategy: end reliance on cloud infrastructure. Open-source text-to-image models -- specifically \tool{Stable Diffusion 1.5} -- provide a theoretical solution. Deploying offline in local environments eliminates the risk of external telemetry and data harvesting.
+
+\section{Latent Diffusion Models}
+\label{sec:ldms}
+
+Unlike traditional pixel-space models, \focus{Latent Diffusion Models} (\tool{LDMs}) (Rombach et al., 2022) compress images into latent space to make them computationally efficient. They have three main components: a \tool{VAE} (for compression), \tool{CLIP} (for text understanding), and an \data{860M} parameter \tool{U-Net} (for noise removal). This lightweight architecture makes them a strong candidate for edge deployment.
+
+\tool{SD~1.5} is the most fine-tuned open-source model available. After techniques like \tool{DreamBooth} and \tool{LoRA} (Ruiz et al., 2023), there is no need to retrain from scratch. That is why on \tool{HuggingFace} and \tool{Civitai}, thousands of custom variants exist.
+
+\section{Existing Benchmark Gaps}
+\label{sec:benchmark_gaps}
+
+Existing inference benchmarks focus heavily on data-center and enthusiast-grade infrastructure. Industry reports like Lambda Labs (2023) perform generative throughput testing almost exclusively on high-bandwidth memory architectures -- \tool{NVIDIA A100}, \tool{RTX 3090}, \tool{RTX 4090}. These environments have memory abundance (\data{24--80~GB} VRAM) and extreme parallel compute. Their primary focus is peak generation speed (images/sec), not energy efficiency or tight memory constraints.
+
+Consumer hardware studies are similarly limited. Tom's Hardware (Walton, 2023) benchmarked \data{45} GPUs with a minimum threshold of \data{6.0--8.0~GB} VRAM. SaladCloud (2024) provides SD benchmarks on consumer GPUs, but similarly ignores \data{4.0~GB} VRAM laptop architectures.
+
+Energy efficiency studies (Fayyaz et al., 2024) have one massive blind spot: hardware choice. They measure energy scaling laws specifically for data-center GPUs (\tool{A100}, \tool{RTX 5090}) where cooling and power supply are abundant. There is no study measuring battery drain and per-image energy cost on a \data{4~GB} VRAM consumer laptop GPU under real sustained workloads.
+
+\section{The Research Gap}
+\label{sec:research_gap}
+
+Collectively, the reviewed literature reveals one consistent and critical gap. Inference benchmarks target datacenter and enthusiast-grade hardware with abundant VRAM. Energy studies measure diffusion model consumption exclusively on server GPUs. Privacy analyses advocate local deployment without empirically validating its feasibility on budget-tier consumer hardware.
+
+\highlight{No existing study simultaneously evaluates inference performance, per-image energy cost, and thermal behaviour of fine-tuned SD~1.5 variants on a 4.0~GB VRAM consumer laptop GPU under sustained workloads.}
+
+This study directly fills this gap.
+
+\end{multicols}

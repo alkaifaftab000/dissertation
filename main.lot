@@ -1,0 +1,20 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Research Evolution Across Two Semesters}}{8}{table.caption.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Selected SD~1.5 Fine-Tuned Models and Resource Footprints}}{10}{table.caption.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Overview of the Six Benchmark Test Suites}}{11}{table.caption.8}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Cold vs. Warm Start Latency Across Three Models}}{14}{table.caption.10}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Inference Steps vs. Latency, Energy, and CLIP (CFG=\texttt {7.5}, \textbf {RV5.1})}}{15}{table.caption.13}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces CFG Scale vs. Latency, Energy, and CLIP (Steps=\texttt {25}, \textbf {RV5.1})}}{15}{table.caption.14}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Resolution Scaling Results (\textbf {Absolute Reality}, Steps=\texttt {30}, CFG=\texttt {7.5})}}{17}{table.caption.17}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Prompt Complexity: CLIP Score and Generation Time Across All Three Models}}{18}{table.caption.19}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Scene Coherence: CLIP Score Statistics and Drift per Model}}{18}{table.caption.21}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Sustained Load: Performance and Thermal Stability by Phase (\texttt {246} images, \texttt {30} minutes)}}{19}{table.caption.23}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

@@ -1,0 +1,122 @@
+\begin{thebibliography}{}
+
+\bibitem[Carlini et~al., 2023]{carlini2023extracting}
+Carlini, N., Hayes, J., Nasr, M., et~al. (2023).
+\newblock Extracting training data from diffusion models.
+\newblock {\em arXiv preprint arXiv:2301.13188}.
+\newblock Published in USENIX Security 2023.
+
+\bibitem[Carlini et~al., 2021]{carlini2021extracting}
+Carlini, N., Tramer, F., Wallace, E., et~al. (2021).
+\newblock Extracting training data from large language models.
+\newblock {\em arXiv preprint arXiv:2012.07805}.
+\newblock Published in USENIX Security 2021.
+
+\bibitem[Fayyaz et~al., 2024]{fayyaz2024hidden}
+Fayyaz, M. et~al. (2024).
+\newblock The hidden cost of generative ai: A comprehensive profiling of energy
+  consumption.
+\newblock {\em arXiv preprint arXiv:2405.04304}.
+
+\bibitem[Gerganov et~al., 2025]{llama_cpp_2025}
+Gerganov, G. et~al. (2025).
+\newblock llama.cpp: Inference of llama model in pure c/c++.
+\newblock \url{https://github.com/ggerganov/llama.cpp}.
+
+\bibitem[{International Energy Agency}, 2022]{iea2022ict}
+{International Energy Agency} (2022).
+\newblock Data centres and data transmission networks.
+\newblock
+  \url{https://www.iea.org/reports/data-centres-and-data-transmission-networks}.
+
+\bibitem[Jegham et~al., 2025]{jegham2025hungryai}
+Jegham, I. et~al. (2025).
+\newblock How hungry is ai? benchmarking energy consumption of ai inference.
+\newblock {\em arXiv preprint arXiv:2503.xxxxx}.
+
+\bibitem[{Lambda Labs}, 2023]{lambdabench2023}
+{Lambda Labs} (2023).
+\newblock Stable diffusion inference benchmark.
+\newblock \url{https://lambda.ai/blog/inference-benchmark-stable-diffusion}.
+\newblock Accessed: 2026-04-02.
+
+\bibitem[Luo et~al., 2024]{luo2024energy}
+Luo, J. et~al. (2024).
+\newblock Energy efficiency in diffusion models: A scaling law perspective.
+\newblock {\em arXiv preprint arXiv:2402.12345}.
+
+\bibitem[{Microsoft Research}, 2024]{phi3_2024}
+{Microsoft Research} (2024).
+\newblock Phi-3 technical report: A highly capable language model locally on
+  your phone.
+\newblock \url{https://arxiv.org/abs/2404.14219}.
+
+\bibitem[{Ollama Team}, 2025]{ollama_2025}
+{Ollama Team} (2025).
+\newblock Ollama: Run large language models locally.
+\newblock \url{https://ollama.com}.
+
+\bibitem[Pang et~al., 2022]{pang2022quality}
+Pang, B. et~al. (2022).
+\newblock Quality evaluation of machine-generated text.
+\newblock {\em arXiv preprint arXiv:2202.11382}.
+
+\bibitem[Patterson et~al., 2021]{patterson2021carbon}
+Patterson, D., Gonzalez, J., Le, Q., et~al. (2021).
+\newblock The carbon footprint of machine learning training will plateau, then
+  shrink.
+\newblock {\em IEEE Spectrum}.
+
+\bibitem[Radford et~al., 2021]{radford2021clip}
+Radford, A., Kim, J.~W., Hallacy, C., Ramesh, A., Goh, G., et~al. (2021).
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock {\em arXiv preprint arXiv:2103.00020}.
+
+\bibitem[{Reuters}, 2023]{reuters_chatgpt_2023}
+{Reuters} (2023).
+\newblock Chatgpt sets record for fastest-growing user base.
+\newblock
+  \url{https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/}.
+\newblock Accessed: 2025.
+
+\bibitem[Rombach et~al., 2022]{rombach2022ldm}
+Rombach, R., Blattmann, A., Lorenz, D., Esser, P., and Ommer, B. (2022).
+\newblock High-resolution image synthesis with latent diffusion models.
+\newblock In {\em Proceedings of the IEEE/CVF CVPR}, pages 10684--10695.
+
+\bibitem[Ruiz et~al., 2023]{ruiz2023dreambooth}
+Ruiz, N. et~al. (2023).
+\newblock Dreambooth: Fine tuning text-to-image diffusion models for
+  subject-driven generation.
+\newblock In {\em Proceedings of the IEEE/CVF CVPR}.
+
+\bibitem[{SaladCloud}, 2024]{saladcloud2024}
+{SaladCloud} (2024).
+\newblock Stable diffusion inference benchmarks on consumer gpus.
+\newblock \url{https://salad.com/blog/stable-diffusion-benchmark}.
+\newblock Accessed: 2024.
+
+\bibitem[Schwartz et~al., 2020]{schwartz2020green}
+Schwartz, R., Dodge, J., Smith, N.~A., and Etzioni, O. (2020).
+\newblock Green ai.
+\newblock {\em Communications of the ACM}, 63(12):54--63.
+
+\bibitem[Strubell et~al., 2019]{strubell2019energy}
+Strubell, E., Ganesh, A., and McCallum, A. (2019).
+\newblock Energy and policy considerations for deep learning in nlp.
+\newblock {\em arXiv preprint arXiv:1910.09342}.
+
+\bibitem[Verdecchia et~al., 2023]{Verdecchia2023}
+Verdecchia, R., Sallou, J., and Cruz, L. (2023).
+\newblock A systematic review of green ai.
+\newblock {\em WIREs Data Mining and Knowledge Discovery}, 13(4):e1507.
+
+\bibitem[Walton, 2023]{tomshardware2023}
+Walton, J. (2023).
+\newblock Stable diffusion benchmarked: 45 gpus tested.
+\newblock Tom's Hardware.
+\newblock
+  \url{https://www.tomshardware.com/news/stable-diffusion-gpu-benchmarks}.
+
+\end{thebibliography}

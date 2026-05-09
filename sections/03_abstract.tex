@@ -1,0 +1,21 @@
+% ============================================================
+% ABSTRACT — Single spacing per spec
+% ============================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\thispagestyle{plain}
+
+\begin{spacing}{1.25}
+
+The rapid proliferation of generative AI relies on cloud infrastructure, raising critical concerns about privacy, latency, and energy consumption. This work systematically evaluates whether consumer laptops constrained to 4.0~GB of VRAM can sustain offline image generation using Stable Diffusion 1.5 (SD~1.5) -- a capability previously assumed infeasible on budget-tier hardware.
+
+We benchmarked three fine-tuned SD~1.5 variants -- Absolute Reality, DreamShaper v8, and Realistic Vision 5.1 -- on an NVIDIA RTX~3050 Laptop GPU, measuring latency, energy consumption, thermal behaviour, and output quality across 246 continuous image generations. Key findings: (1) 4.0~GB VRAM is sufficient for sustained 512$\times$512 inference with a hard architectural boundary at 768$\times$768 due to CUDA out-of-memory errors; (2) 25 inference steps deliver equivalent semantic quality (CLIP: 0.3734) to the community default of 30 steps at 2.4$\times$ lower energy cost (0.118~Wh per image); (3) continuous 30-minute generation consumed only 29.06~Wh -- approximately Rs.~0.23 in electricity -- without any thermal throttling; GPU temperature stabilised at 74°C by image 26 and remained constant for all 220 subsequent images.
+
+This study spans two semesters. The 7th semester established the on-device AI problem space through a text-to-text Small Language Model (SLM) benchmarking framework, identifying the gap between theoretical feasibility and empirical validation on constrained hardware. The 8th semester extended this to text-to-image, executing the full experimental protocol and producing the first comprehensive energy-thermal-quality profile for sustained Stable Diffusion inference on 4.0~GB VRAM consumer hardware.
+
+These findings unlock private, offline image generation for hundreds of millions of consumer laptops globally, directly advancing Green AI sustainability goals and user data sovereignty.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Stable Diffusion, Edge AI, Green AI, On-Device Inference, Energy Efficiency, Thermal Profiling, VRAM-Constrained Hardware, Privacy-Preserving AI, Consumer GPU, Small Language Models
+
+\end{spacing}

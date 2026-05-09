@@ -1,0 +1,29 @@
+% ============================================================
+% SPECIAL THANKS
+% ============================================================
+\chapter*{Special Thanks}
+\addcontentsline{toc}{chapter}{Special Thanks}
+\thispagestyle{plain}
+
+I would like to extend my deepest gratitude to Shaheed Sukhdev College of Business Studies and the University of Delhi for providing the academic foundation and intellectual environment that made this research possible. The rigorous curriculum and institutional support were instrumental in shaping this dissertation.
+
+A special note of thanks goes to my supervisor, Prof. Shikha Gupta, whose continuous guidance, expert feedback, and encouragement kept this project on track across both semesters. Her insights were invaluable in refining both the methodology and the final analysis.
+
+Additionally, a few tools and communities made this research practically possible -- they rarely get mentioned in formal reports, but they should.
+
+\textbf{Hugging Face} and the entire open-source diffusers ecosystem. Without the \texttt{diffusers} library and the community that maintains it, running Stable Diffusion locally would require writing thousands of lines of CUDA from scratch. That's not research -- that's infrastructure work. Hugging Face absorbed that so we didn't have to.
+
+\textbf{NVIDIA CUDA and nvidia-smi.} Every energy number in this report came from \texttt{nvidia-smi}. At 100~ms resolution for 30 minutes straight. That's 18,000 data points per test. The fact that this tool exists, is free, and is accurate enough for academic measurement is something worth acknowledging.
+
+\textbf{The model creators on Civitai and HuggingFace} who released Absolute Reality, DreamShaper v8, and Realistic Vision 5.1 publicly. Fine-tuning Stable Diffusion properly takes significant compute time and expertise. Sharing the results freely is what makes comparative benchmarking like this study possible at all.
+
+\textbf{GitHub Copilot} for assisting with the Python benchmarking scripts and automation framework. The measurement infrastructure was written faster and tested more thoroughly because of it.
+
+\textbf{Seaborn and Matplotlib} for the charts in this report. Clean, reproducible, and free. The three charts that appear in the Results section were generated from raw CSV telemetry data using these libraries -- the code is in the public GitHub repository.
+
+\textbf{Linux Mint XFCE.} Running a clean, lightweight OS during the benchmark tests mattered for consistency. No background Windows Update processes. No unexpected GPU resource contention. The minimal desktop environment kept confounding variables out of the thermal and power measurements.
+
+And the LaTeX community -- specifically the \texttt{fontspec}, \texttt{booktabs}, \texttt{hyperref}, and \texttt{geometry} package maintainers. This entire report was typeset in XeLaTeX with Times New Roman. It looks good because these packages exist.
+
+\vspace{1cm}
+\noindent Thank you.

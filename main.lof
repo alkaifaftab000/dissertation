@@ -1,0 +1,21 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Test Pipeline Architecture: Six benchmark test suites flowing from \textbf {RTX~3050} hardware through metric collection to hypothesis validation.}}{11}{figure.caption.7}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Test 1 --- Cold start samples from all three models. Prompt: \textit {``a cinematic portrait of a young woman in golden hour light, 8k, photorealistic''}. Output quality is consistent across cold and warm runs (\textbf {CLIP} $\Delta < \texttt {0.01}$).}}{13}{figure.caption.9}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Latency distribution showing the initial cold-start overhead compared to steady-state warm-start performance across all three models.}}{14}{figure.caption.11}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Test 2 --- Step count comparison (\textbf {Realistic Vision 5.1}). The \texttt {25}-step \texttt {CFG-5.0} configuration achieves the highest \textbf {CLIP} score at \texttt {2.4$\times $} lower energy than \texttt {60} steps.}}{15}{figure.caption.12}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Energy consumption increases linearly with inference steps, while output quality (CLIP) plateaus, proving that excessive steps waste battery life.}}{16}{figure.caption.15}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Test 3 --- Resolution scaling (\textbf {Absolute Reality}). No images were produced at \texttt {768$\times $768} or above --- \textbf {CUDA} OOM error. The \texttt {512$\times $512} ceiling is confirmed.}}{16}{figure.caption.16}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Test 4 --- Prompt complexity comparison (\textbf {Absolute Reality} left two; \textbf {RV5.1} right). Simple $\rightarrow $ Medium produces \texttt {+39.6\%} CLIP gain. Further detail yields only \texttt {+1.7\%} --- \textit {information saturation}.}}{17}{figure.caption.18}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Test 5 --- Scene Coherence. Same narrative prompt, different scenes -- note lighting and composition diverge across scenes due to stochastic seed sampling.}}{18}{figure.caption.20}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Test 6 --- Sustained \texttt {30}-minute load (\textbf {Realistic Vision 5.1}, \texttt {246} images). Image quality at minute \texttt {30} is indistinguishable from minute \texttt {0}. GPU locked at \texttt {74°C} from image \texttt {26} onward.}}{19}{figure.caption.22}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Thermal profile during the 30-minute stress test. The GPU rapidly heats to 74°C and maintains perfect equilibrium without thermal throttling.}}{20}{figure.caption.24}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Hypothesis Confirmation Map: H1 and H2 confirmed; H3 rejected. All three results directly answer the \textit {Primary Research Question} and unlock real-world deployment implications.}}{26}{figure.caption.25}%

@@ -1,0 +1,41 @@
+% ============================================================
+% CHAPTER 8: LIMITATION
+% ============================================================
+\chapter{Limitation}
+\label{chap:limitation}
+
+\begin{multicols}{2}
+
+Every empirical study has boundaries. Ours are no different -- and being clear about them is as important as reporting the results.
+
+\section{Single Platform Constraint}
+\label{sec:limit_platform}
+
+This study evaluates \tool{Stable Diffusion 1.5} empirically only on a single platform: an \tool{NVIDIA RTX~3050} Laptop GPU (\data{60W} TDP maximum graphics power) running \tool{Linux Mint XFCE}. All results -- performance metrics, thermal behaviour, scene coherence, \data{CFG} analysis -- can differ if we change models or operating system. \tool{Windows} and \tool{macOS} have different GPU scheduling, power management, and driver-level VRAM allocation behavior. We cannot apply these results blindly to any configuration where the models, operating system, and hardware architecture are not identical to ours.
+
+\section{CLIP Metric Only -- No Human Evaluation}
+\label{sec:limit_clip}
+
+To check semantic alignment between prompts and generated images, we used automated \tool{CLIP} scoring. The advantage: it excludes human bias entirely. The disadvantage: it is hard for any algorithm to completely understand compositional nuances, aesthetic quality, and fine visual details. Our entire analysis is limited to mathematical prompt-matching scores. We did not conduct human perceptual evaluation -- no Likert scale ratings, no user study. This means we have no data on \focus{how humans actually perceive} the image quality on this hardware. The 8th semester future work plan includes adding this.
+
+\section{No CPU Offloading Tested}
+\label{sec:limit_offload}
+
+All experiments were run strictly within \data{4.0~GB} VRAM without any \tool{CPU} offloading, memory mapping, or model sharding. This was intentional -- we wanted clean GPU-only measurements. But it means we cannot say anything about how \tool{CPU} offloading strategies would change the energy profile or thermal behaviour. There is a real possibility that \tool{CPU} offloading could unlock \data{768$\times$768} resolution generation at the cost of significantly higher latency and system RAM usage. That remains untested.
+
+\section{No Quantized Model Variants}
+\label{sec:limit_quant}
+
+We tested the standard \data{FP16} versions of all three \tool{SD~1.5} fine-tuned models. \data{INT8} and \tool{GGUF} quantized variants were not evaluated. Quantization may unlock higher-resolution inference within the \data{4.0~GB} constraint -- or it may degrade \tool{CLIP} score quality below usable thresholds on this architecture. The 7th semester framework already incorporates quantization analysis (\tool{GGUF} vs. \tool{AWQ}) for \tool{SLMs}; extending this to image models is a direct next step.
+
+\section{Single Workload Type}
+\label{sec:limit_workload}
+
+The benchmark focused entirely on text-to-image generation. We did not evaluate image-to-image translation, inpainting, or \tool{ControlNet}-conditioned generation -- all of which are common use cases for \tool{Stable Diffusion} in practice. These modalities have different VRAM profiles and may behave differently under the \data{4.0~GB} constraint.
+
+\section{Energy Measurement Precision}
+\label{sec:limit_energy}
+
+Power draw was measured via \tool{nvidia-smi} at \data{100~ms} resolution. While this is the standard approach for GPU telemetry, it does not capture the full system power draw -- \tool{CPU} power, RAM power, storage I/O, and display energy are not included. Our energy figures (\data{0.118~Wh} per image, \data{29.06~Wh} total) represent GPU power only. Total system energy cost per image would be higher -- though on a laptop where the GPU is the dominant power consumer during inference, the margin is relatively small.
+
+\end{multicols}

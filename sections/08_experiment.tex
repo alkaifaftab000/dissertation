@@ -1,0 +1,69 @@
+% ============================================================
+% CHAPTER 5: EXPERIMENT
+% ============================================================
+\chapter{Experiment}
+\label{chap:experiment}
+
+\begin{multicols}{2}
+
+\section{Benchmark Design Overview}
+\label{sec:benchmark_overview}
+
+To measure the performance and energy efficiency of edge hardware, we designed a benchmarking framework with different operational states (idle and full load), which execute automated tasks to get a complete picture of hardware behaviour. The complete evaluation consists of \data{6} main test suites, where each suite has specific variables to measure and analyze the impact on latency, power, and output quality. In most tests, resolutions are set to \data{512$\times$512}; only a few tests use higher resolutions to probe failure points. The whole study generated around \data{322} images.
+
+\end{multicols}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{assets/flowcharts/pipeline.png}
+    \caption{Test Pipeline Architecture: Six benchmark test suites flowing from \tool{RTX~3050} hardware through metric collection to hypothesis validation.}
+    \label{fig:pipeline}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Overview of the Six Benchmark Test Suites}
+\label{tab:test_overview}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|c|l|l|c|X|}
+\hline
+\textbf{Test} & \textbf{Name} & \textbf{Models} & \textbf{Images} & \textbf{Primary Variable} \\ \hline
+\data{1} & Cold/Warm Start    & All 3    & \data{15}  & Load state (first vs. steady) \\ \hline
+\data{2} & Steps / CFG        & \tool{RV 5.1}   & \data{30}  & Inference steps, guidance scale \\ \hline
+\data{3} & Resolution Scaling & \tool{AR}       & \data{2}   & Resolution (OOM boundary) \\ \hline
+\data{4} & Prompt Complexity  & All 3    & \data{12}  & Prompt level / token volume \\ \hline
+\data{5} & Scene Coherence    & All 3    & \data{15}  & Thematic consistency / CLIP drift \\ \hline
+\data{6} & Sustained Load     & \tool{RV 5.1}   & \data{246} & Thermal profile over 30 minutes \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{multicols}{2}
+
+\section{Test Suite Descriptions}
+\label{sec:test_suites}
+
+\subsection{Test 1: Cold vs. Warm Startup}
+
+The models are tested in two stages: \focus{Cold start} (models load for the first time in memory) and \focus{Warm start} (models already reside in VRAM). We performed the test \data{5} times per model. The most important control was refreshing the \tool{PyTorch CUDA} environment before each cold start to erase cached data -- so old caching bias does not make the latency result artificially faster.
+
+\subsection{Test 2: Inference Step Count and Guidance Scale}
+
+We performed a factorial experiment on \tool{Realistic Vision 5.1} with two tuned hyperparameters: step count ranging from \data{10} to \data{60} (increments of \data{10}), and Classifier-Free Guidance (CFG) scales at \data{\{1.0, 5.0, 7.5, 10.0, 12.0\}}. Each combination produced \data{3} images to create a stable \tool{CLIP} score average that reduces randomness impact.
+
+\subsection{Test 3: Resolution Scaling to Out-of-Memory Boundary}
+
+The \tool{Absolute Reality} model was tested on resolutions \data{\{256$\times$256, 512$\times$512, 768$\times$768, 1024$\times$1024\}} to identify the hardware's VRAM exhaustion ceiling. This test shows exactly what happens to inference speed and quality as we push resolution -- and where the \data{4.0~GB} wall appears.
+
+\subsection{Test 4: Prompt Complexity and Negative Conditioning}
+
+We tested different complexity levels on all three models -- simple word, medium phrase, complex description, and negative-enhanced variants. For each model, we monitored iteration count and \tool{CLIP} score to understand the relationship between token volume and output coherence.
+
+\subsection{Test 5: Scene Coherence for Slideshow Generation}
+
+In this experiment, we generated a \data{5}-scene narrative sequence to quantify thematic consistency across independent generations. Each scene was generated \data{5} times on each model to produce enough data for statistical drift analysis. \tool{CLIP} scoring was done only after unloading the diffusion model from VRAM so that the \data{4.0~GB} limit was not saturated during evaluation.
+
+\subsection{Test 6: Sustained 30-Minute Load and Thermal Profiling}
+
+\tool{Realistic Vision 5.1} generated \data{246} images at \data{512$\times$512} resolution continuously and uninterrupted, with \data{25} steps and a \data{6.5} guidance scale. A background script simultaneously logged GPU temperature, per-image latency, and power draw at \data{100~ms} intervals. This gave exact timings for when hardware started warming up (\focus{thermal onset}) and when it reached stable temperature (\focus{thermal equilibrium}). This test directly addresses H3.
+
+\end{multicols}

@@ -1,0 +1,70 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Certificate}{i}{Doc-Start}%
+\contentsline {chapter}{Basic Information}{ii}{chapter*.1}%
+\contentsline {chapter}{Declaration}{iv}{chapter*.1}%
+\contentsline {chapter}{Acknowledgement}{v}{chapter*.2}%
+\contentsline {chapter}{Abstract}{vi}{chapter*.3}%
+\contentsline {chapter}{List of Tables}{viii}{chapter*.3}%
+\contentsline {chapter}{List of Figures}{ix}{chapter*.3}%
+\contentsline {chapter}{List of Abbreviations}{x}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Research Objectives and Hypotheses}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Contributions}{2}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Identified Problem and Research Gaps}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Cloud-Based Generative AI: The Energy Problem}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Privacy and Data Sovereignty in Generative AI}{3}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Surveillance and Uncontrolled Data Collection}{3}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Leakage and Memorization}{4}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}The Imperative for Local Deployment}{4}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Latent Diffusion Models}{4}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Existing Benchmark Gaps}{4}{section.2.4}%
+\contentsline {section}{\numberline {2.5}The Research Gap}{5}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Background and Initial Exploration}{6}{chapter.3}%
+\contentsline {section}{\numberline {3.1}7th Semester: SLM Benchmarking on Consumer Hardware}{6}{section.3.1}%
+\contentsline {section}{\numberline {3.2}What the 7th Semester Revealed}{7}{section.3.2}%
+\contentsline {section}{\numberline {3.3}The Gap That Became the 8th Semester}{7}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Why This Progression Matters}{7}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Methodology}{9}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Hardware and Software Environment}{9}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Model Selection}{9}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Measurement Infrastructure}{9}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Energy Measurement}{9}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Thermal Monitoring}{10}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Output Quality Quantification}{10}{subsection.4.3.3}%
+\contentsline {chapter}{\numberline {5}Experiment}{11}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Benchmark Design Overview}{11}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Test Suite Descriptions}{11}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Test 1: Cold vs. Warm Startup}{11}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Test 2: Inference Step Count and Guidance Scale}{12}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Test 3: Resolution Scaling to Out-of-Memory Boundary}{12}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Test 4: Prompt Complexity and Negative Conditioning}{12}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Test 5: Scene Coherence for Slideshow Generation}{12}{subsection.5.2.5}%
+\contentsline {subsection}{\numberline {5.2.6}Test 6: Sustained 30-Minute Load and Thermal Profiling}{12}{subsection.5.2.6}%
+\contentsline {chapter}{\numberline {6}Results}{13}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Test 1: Cold vs. Warm Start Latency}{13}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Test 2: Inference Step Count and Guidance Scale}{14}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Test 3: Resolution Scaling and OOM Boundary}{14}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Test 4: Prompt Complexity and Negative Conditioning}{16}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Test 5: Scene Coherence}{18}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Test 6: Sustained 30-Minute Load and Thermal Profiling}{19}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Discussion}{21}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Hardware Viability of 4.0 GB VRAM}{21}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Energy Efficiency and Green AI Implications}{21}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Prompt Engineering on Constrained Hardware}{21}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Cross-Scene Consistency: Application Limits}{22}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Face and Fine-Detail Limitations}{22}{section.7.5}%
+\contentsline {chapter}{\numberline {8}Limitation}{23}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Single Platform Constraint}{23}{section.8.1}%
+\contentsline {section}{\numberline {8.2}CLIP Metric Only -- No Human Evaluation}{23}{section.8.2}%
+\contentsline {section}{\numberline {8.3}No CPU Offloading Tested}{23}{section.8.3}%
+\contentsline {section}{\numberline {8.4}No Quantized Model Variants}{23}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Single Workload Type}{24}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Energy Measurement Precision}{24}{section.8.6}%
+\contentsline {chapter}{\numberline {9}Future Work and Conclusion}{25}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Conclusion}{25}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Short-Term Future Work}{25}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Medium-Term: Hardware Scaling}{26}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Long-Term: Architectural Advancements}{26}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Data Availability and Reproducibility}{27}{section.9.5}%
+\contentsline {chapter}{References}{29}{chapter*.26}%
+\contentsline {chapter}{Special Thanks}{30}{chapter*.27}%

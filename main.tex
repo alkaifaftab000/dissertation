@@ -1,0 +1,186 @@
+% !TEX program = xelatex
+\documentclass[12pt, a4paper]{report}
+
+% --- PACKAGES ---
+\usepackage{fontspec}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=3.0cm, right=2.0cm, headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{tocloft}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{subcaption}
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{eso-pic}
+% --- COLORS ---
+\definecolor{linkblue}{RGB}{0, 90, 180}
+\definecolor{chaptercolor}{RGB}{30, 60, 120}
+
+% --- HYPERREF: blue bold links ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=linkblue,
+    citecolor=black,
+    filecolor=black
+}
+% Make URLs bold-blue
+\renewcommand\UrlFont{\bfseries\color{linkblue}}
+
+% --- FONT: Times New Roman (College Guideline) ---
+\setmainfont{Times New Roman}
+
+% --- TYPOGRAPHY SIZES (per college spec, Calibri) ---
+% Chapter titles: 16pt Bold Centred
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{16}{20}\bfseries\color{chaptercolor}\centering}
+  {\chaptertitlename~\thechapter}{4pt}{\fontsize{16}{20}\bfseries\centering}
+\titlespacing*{\chapter}{0pt}{-55pt}{10pt}
+
+% Section (Level 1): 14pt Bold
+\titleformat{\section}
+  {\normalfont\fontsize{14}{18}\bfseries}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+% Subsection (Level 2): 13pt Bold Italic
+\titleformat{\subsection}
+  {\normalfont\fontsize{13}{16}\bfseries\itshape}
+  {\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% Subsubsection (Level 3): 12pt Italic
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\itshape}
+  {\thesubsubsection}{0.8em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% --- PAGE STYLE ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{10}{12}\selectfont\textit{Alkaif Ansari}}
+\fancyhead[R]{\fontsize{10}{12}\selectfont\textit{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% --- SPACING ---
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\columnsep}{0.6cm}
+\setlength{\columnseprule}{0pt}   % no separator line between columns
+
+% --- TOC / LOT / LOF title spacing (tocloft overrides) ---
+% Pull "Contents", "List of Tables", "List of Figures" headings up
+\setlength{\cftbeforetoctitleskip}{-40pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+\setlength{\cftbeforelottitleskip}{-40pt}
+\setlength{\cftafterlottitleskip}{8pt}
+\setlength{\cftbeforeloftitleskip}{-40pt}
+\setlength{\cftafterloftitleskip}{8pt}
+% Style the TOC/LOT/LOF titles to match chapter heading style
+\renewcommand{\cfttoctitlefont}{\hfil\fontsize{16}{20}\bfseries\color{chaptercolor}}
+\renewcommand{\cftlottitlefont}{\hfil\fontsize{16}{20}\bfseries\color{chaptercolor}}
+\renewcommand{\cftloftitlefont}{\hfil\fontsize{16}{20}\bfseries\color{chaptercolor}}
+\renewcommand{\cftaftertoctitle}{\hfil}
+\renewcommand{\cftafterlottitle}{\hfil}
+\renewcommand{\cftafterloftitle}{\hfil}
+
+% --- MULTICOLS SETTINGS ---
+% Text-only sections use 2 cols; break out for tables/figures
+\AtBeginDocument{\hbadness=100000\vbadness=100000\sloppy}
+
+% --- CAPTION: 11pt Bold per spec ---
+\captionsetup{font={small,bf}, labelfont=bf, margin=0.3cm}
+\captionsetup[subfigure]{font={footnotesize,bf}, labelfont=bf}
+
+% --- LISTS ---
+\setlist[itemize]{label=\textbullet, leftmargin=1.2em, itemsep=0pt, parsep=2pt}
+\setlist[enumerate]{leftmargin=1.2em, itemsep=0pt, parsep=2pt}
+
+% --- HELPER: data number formatting ---
+% \data{} = texttt for test numbers/measurements
+\newcommand{\data}[1]{\texttt{#1}}
+% \tool{} = textbf for tools/libraries/models
+\newcommand{\tool}[1]{\textbf{#1}}
+% \focus{} = italics for emphasis/explicit mention
+\newcommand{\focus}[1]{\textit{#1}}
+% \highlight{} = quoted emphasis
+\newcommand{\highlight}[1]{``#1''}
+
+% === DOCUMENT BEGIN ===
+\begin{document}
+
+% --- COVER PAGE ---
+\pagenumbering{gobble}
+\input{sections/00_frontpage}
+\clearpage
+
+% --- PRELIMINARY PAGES (Roman numerals) ---
+\pagenumbering{roman}
+\input{sections/00c_certificate}
+\clearpage
+\input{sections/01_basic_info}
+\clearpage
+\input{sections/01b_declaration}
+\clearpage
+\input{sections/02_acknowledgement}
+\clearpage
+\input{sections/03_abstract}
+\clearpage
+\tableofcontents
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+\input{sections/00d_abbreviations}
+\clearpage
+
+% --- MAIN TEXT (Arabic numerals) ---
+\pagenumbering{arabic}
+
+\input{sections/04_introduction}
+\input{sections/05_problem_gaps}
+\input{sections/06_background}
+\input{sections/07_methodology}
+\input{sections/08_experiment}
+\input{sections/09_results}
+\input{sections/10_discussion}
+\input{sections/11_limitation}
+\input{sections/12_future_conclusion}
+
+% --- REFERENCES: APA 7th Edition ---
+\nocite{*}
+\bibliographystyle{apalike}
+\bibliography{references}
+\addcontentsline{toc}{chapter}{References}
+
+% --- SPECIAL THANKS ---
+\clearpage
+\input{sections/13_special_thanks}
+
+\end{document}

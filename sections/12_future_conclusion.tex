@@ -1,0 +1,69 @@
+% ============================================================
+% CHAPTER 9: FUTURE WORK AND CONCLUSION
+% ============================================================
+\chapter{Future Work and Conclusion}
+\label{chap:future_conclusion}
+
+\begin{multicols}{2}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This study empirically demonstrates that consumer-grade laptop GPUs (\tool{RTX~3050}, \data{4.0~GB} VRAM) can sustain generative image inference without CPU offloading. We systematically benchmarked fine-tuned \tool{SD~1.5} variants and addressed critical deployment gaps for text-to-image workloads on budget-tier edge hardware -- a scenario previously unvalidated in the literature.
+
+The performed tests confirmed \textbf{H1}: \data{768$\times$768} resolution hits an architectural memory limit (\tool{CUDA} OOM). \textbf{H2 was validated}: \data{25} inference steps is the absolute Pareto-optimal threshold for semantic quality and energy balance on our architecture. \textbf{H3 was rejected}: hardware maintained strict \focus{thermal equilibrium} without triggering any throttling during sustained continuous generation. It just works.
+
+Direct answer to the \focus{Primary Research Question}: \textbf{yes}. A \data{4.0~GB} VRAM capacity is definitively sufficient for continuous \data{512$\times$512} image inference. The hardware seamlessly handles these workloads locally, maintaining a consistent peak memory allocation of approximately \data{3,074~MB} without requiring any cloud dependency.
+
+In the context of the \focus{Green AI} movement, edge-based deployment proved super efficient. Continuous generation of \data{246} images consumed only \data{29.06~Wh} of energy. Operational cost: Rs.~\data{0.23}. Even without internet, we can generate images in bulk. Good for the environment and cheaper.
+
+\end{multicols}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.90\textwidth]{assets/flowcharts/hypothesis.png}
+    \caption{Hypothesis Confirmation Map: H1 and H2 confirmed; H3 rejected. All three results directly answer the \focus{Primary Research Question} and unlock real-world deployment implications.}
+    \label{fig:hypothesis_map}
+\end{figure}
+
+\begin{multicols}{2}
+
+\section{Short-Term Future Work}
+\label{sec:future_short}
+
+We'll not limit this methodology to images only. The next immediate step is to extend to cross-modal generative architectures: text-to-speech and speech-to-text. We'll test the \tool{RTX~3050} with models like \tool{Kokoro}, \tool{F5-TTS} (for TTS) and \tool{Whisper} (for STT). The main goal is to compare energy consumption in generating audio clips (baseline: \data{0.118~Wh} per image) versus speech clips.
+
+We'll also add human feedback. \tool{CLIP} scores are useful but they don't tell the full story. We'll use Likert scale ratings -- actual people evaluating output quality. This directly addresses the limitation identified in Section~\ref{sec:limit_clip}.
+
+Concurrently, short-term research will investigate weight quantization on spatial limits. We'll look at compressed SD variants like \data{INT8} and \tool{GGUF} and evaluate how these versions perform within the \data{4.0~GB} VRAM limit. The main target is to bypass the OOM error for \data{768$\times$768} resolution so we can run these models natively on edge devices.
+
+\section{Medium-Term: Hardware Scaling}
+\label{sec:future_medium}
+
+The next medium-term goals focus on hardware scaling. We'll benchmark the framework on different consumer devices to validate result consistency across diverse hardware environments. The \tool{RTX~3050} baselines will be directly compared against an \tool{RTX~4060} (\data{8.0~GB} VRAM) to empirically map how doubled memory capacity scales continuous inference latency and whether \data{8.0~GB} unlocks the \data{768$\times$768} spatial boundary.
+
+Hardware expansion will also target \tool{Apple M2} silicon. Its unified memory model dictates different VRAM allocation behavior compared to discrete \tool{NVIDIA} GPUs, requiring distinct thermal profiling. Concurrently, we'll explore exporting \tool{SD~1.5} through \tool{Core ML} and \tool{ONNX} runtimes to validate whether high-fidelity generative pipelines remain viable on \tool{Android} and \tool{iOS} mobile environments.
+
+\section{Long-Term: Architectural Advancements}
+\label{sec:future_long}
+
+Long-term research will push the extreme limits of the \data{4.0~GB} hardware constraint by testing advanced architectural additions. We'll evaluate \tool{SDXL Turbo} using aggressive \tool{CPU} offloading to determine if newer, larger foundational models can be made viable on legacy edge devices. Additionally, we'll attempt to deploy \tool{ControlNet} to resolve the cross-scene inconsistency and \tool{CLIP} drift documented in this study, empirically testing if spatial conditioning tools can be engineered to operate within a \data{4.0~GB} threshold.
+
+Finally, future investigations will shift from pure inference to \focus{on-device training}. We'll profile \tool{LoRA} fine-tuning processes executed entirely on consumer hardware, tracking thermal load and generation latency during local model adaptation. By comparing Watt-hour costs between inference workloads and training cycles, we'll comprehensively define the energetic lifecycle of private AI ecosystems.
+
+\section{Data Availability and Reproducibility}
+\label{sec:data}
+
+All experimental data, benchmark results, and source code are publicly available. Raw telemetry logs, \tool{CSV} datasets, and generated images for all six test suites are archived below:
+
+\begin{enumerate}
+    \item \textbf{Cold/Warm:} \url{https://drive.google.com/drive/folders/15mkACMVbTsbN8PtcOwb4NVyOEiqVslPP}
+    \item \textbf{Steps/CFG:} \url{https://drive.google.com/drive/folders/1c0cgUmzDgsXaiEjmksixbYe-AhFaxsJa}
+    \item \textbf{Resolution:} \url{https://drive.google.com/drive/folders/1rFSv8JeXnw3vav656MxX909RsiOnnGfv}
+    \item \textbf{Prompt/Slideshow:} \url{https://drive.google.com/drive/folders/1emqSj6hc_pD8EoqhGqWmIyB-W562XnXM}
+    \item \textbf{Thermal:} \url{https://drive.google.com/drive/folders/1947k86BFEexcs7n1DA0AVdy0Ams4zQBx}
+\end{enumerate}
+
+Complete source code and benchmark scripts are maintained at: \textbf{\textcolor{linkblue}{\url{https://github.com/alkaifaftab000/Text-to-Image--Dissertation-}}}
+
+\end{multicols}

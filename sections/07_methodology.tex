@@ -1,0 +1,68 @@
+% ============================================================
+% CHAPTER 4: METHODOLOGY
+% ============================================================
+\chapter{Methodology}
+\label{chap:methodology}
+
+\begin{multicols}{2}
+
+Our study adopts an \focus{applied research approach}, addressing the practical deployment of generative AI on resource-constrained edge hardware. We focus on the empirical evaluation and benchmarking of existing text-to-image models on a consumer laptop to assess the feasibility of running sustained generative workloads without cloud dependency.
+
+\section{Hardware and Software Environment}
+\label{sec:hw_sw}
+
+All experiments were conducted on an \tool{Acer Aspire 7} laptop equipped with an \tool{NVIDIA GeForce RTX 3050} Laptop GPU, constrained to \data{4.0~GB} of VRAM. To preserve the integrity of our data from thermal throttling and power-saving modes (confounding variables), we put the device on direct plug-in power during the entire test. Additionally, we used a dedicated laptop stand so that bottom-intake airflow was maximized and there was no hindrance in heat dissipation.
+
+\tool{Python} and \tool{Hugging Face Diffusers} were used in the benchmarking framework, while \tool{PyTorch 2.5.1} and \tool{NVIDIA GPU} via \tool{CUDA} provided hardware acceleration. To avoid network latency and ensure reproducibility, all model weights were stored locally and the environment variable \texttt{HF\_HUB\_OFFLINE=1} was set. This ensured that testing was fully offline and unaffected by external network polling.
+
+\section{Model Selection}
+\label{sec:model_selection}
+
+The main reason we picked \tool{Stable Diffusion 1.5} models is that our hardware only supports a \data{4.0~GB} VRAM limit. Newer foundational models natively require high VRAM, which is out of the capacity of the \tool{RTX 3050}. We chose only models that are computationally feasible.
+
+To capture performance across a different spectrum of architectural optimization, we selected three fine-tuned models: \tool{Absolute Reality}, \tool{DreamShaper v8}, and \tool{Realistic Vision 5.1}. All three have different visual styles and file sizes -- for example, \tool{Realistic Vision} uses an external \tool{VAE}. However, during active generation (steady-state inference), all three models maintain nearly the same \data{3.0~GB} VRAM usage.
+
+\end{multicols}
+
+\begin{table}[h!]
+\centering
+\caption{Selected SD~1.5 Fine-Tuned Models and Resource Footprints}
+\label{tab:models}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+\hline
+\textbf{Model} & \textbf{Primary Focus} & \textbf{File Size} & \textbf{Peak VRAM (Warm)} \\ \hline
+\tool{Absolute Reality}     & Photorealism         & $\sim$\data{4.0~GB} & \data{3036~MB} \\ \hline
+\tool{DreamShaper v8}       & Artistic / Mixed     & $\sim$\data{4.0~GB} & \data{3042~MB} \\ \hline
+\tool{Realistic Vision 5.1} & Photorealism         & $\sim$\data{3.7~GB} & \data{3042~MB} \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{multicols}{2}
+
+\section{Measurement Infrastructure}
+\label{sec:measurement}
+
+\subsection{Energy Measurement}
+
+Instantaneous power draw was measured via \tool{NVIDIA}'s \tool{nvidia-smi} telemetry, sampled at \data{100~ms} resolution synchronized with image generation timestamps. Watt-hour energy consumption per image was computed as the integral of power over the inference interval:
+
+\end{multicols}
+
+\[
+E_\text{image} = \frac{P_\text{avg} \times t_\text{gen}}{3600} \text{ Wh}
+\]
+
+\begin{multicols}{2}
+
+where $P_\text{avg}$ is the average power draw (W) during generation and $t_\text{gen}$ is the total generation time (seconds). For the sustained \data{30}-minute stress test, moving averages smoothed the telemetry to eliminate sampling noise while preserving thermal transition detection.
+
+\subsection{Thermal Monitoring}
+
+GPU core temperature was extracted directly from the device's thermal sensor via \tool{nvidia-smi} and logged at \data{100~ms} frequency. This enabled us to precisely identify thermal saturation onset and quantify any performance throttling response.
+
+\subsection{Output Quality Quantification}
+
+Semantic alignment between generated images and text prompts was measured using \tool{CLIP} (Contrastive Language-Image Pre-training) similarity scoring (Radford et al., 2021). The evaluation pipeline computed the dot-product similarity between the prompt's text embedding and each image's visual embedding, normalized to the interval [\data{0}, \data{1}]. \tool{CLIP} evaluation was performed exclusively after unloading the primary diffusion model from VRAM to prevent VRAM exhaustion during scoring.
+
+\end{multicols}

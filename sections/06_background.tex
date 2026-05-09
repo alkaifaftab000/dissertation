@@ -1,0 +1,83 @@
+% ============================================================
+% CHAPTER 3: BACKGROUND AND INITIAL EXPLORATION
+% ============================================================
+\chapter{Background and Initial Exploration}
+\label{chap:background}
+
+\begin{multicols}{2}
+
+The story of this research doesn't start with images. It starts with text. The 7th semester was where we first asked the question that runs through both years of this work: can a student's laptop replace a cloud server for AI?
+
+\section{7th Semester: SLM Benchmarking on Consumer Hardware}
+\label{sec:7th_sem}
+
+In 2024, \tool{Large Language Models} (\tool{LLMs}) were everywhere. \tool{ChatGPT} reached \data{100 million} active users within two months of launch (Reuters, 2023). \tool{Claude}, \tool{Gemini}, \tool{Mistral} -- all cloud-hosted, all running on server-grade infrastructure that consumes enormous energy and stores user data remotely (Strubell et al., 2019; IEA, 2022). One inference query to a cloud-based \tool{LLM} like \tool{GPT-4o} can consume up to \data{0.42~Wh}, and complex prompts can exceed \data{33~Wh} per query (Jegham et al., 2025).
+
+The obvious question: can we skip the cloud entirely and run these models locally? On hardware that students actually own?
+
+That was the 7th semester research question. We designed a comparative benchmarking study for \focus{Small Language Models} (\tool{SLMs}) -- models with $\leq$\data{7B} parameters, small enough to fit in consumer VRAM with \data{4}-bit quantization. The study selected \data{7} models across two parameter classes:
+
+\begin{itemize}
+    \item \textbf{$\leq$4B class:} \tool{TinyLlama} (\data{1.1B}), \tool{Phi-3-mini} (\data{3.8B}), \tool{Qwen 3} (\data{4B}), \tool{Gemma 3} (\data{4B})
+    \item \textbf{$\approx$7--8B class:} \tool{Mistral} (\data{7B}), \tool{Llama 3.1} (\data{8B}), \tool{Deepseek} (\data{7B})
+\end{itemize}
+
+The hardware testbed covered four distinct consumer laptop configurations: an \tool{NVIDIA RTX 3050} (\data{4.0~GB} VRAM), an \tool{RTX 4060} (\data{8.0~GB} VRAM), an \tool{Apple M2} (\data{16~GB} unified memory), and an \tool{Intel Iris Xe} (\data{16~GB} system RAM). Three research hypotheses followed:
+
+\begin{itemize}
+    \item \textbf{H1 (Performance):} \tool{AWQ}-quantized models will have higher accuracy retention but marginally slower inference speeds compared to \tool{GGUF}-quantized models.
+    \item \textbf{H2 (Green AI):} \tool{Phi-3-mini} (\data{3.8B}) will have the lowest idle power draw, but \tool{Mistral 7B} will demonstrate superior energy efficiency (tokens-per-watt) during complex inference tasks.
+    \item \textbf{H3 (Feasibility):} All \data{4}-bit quantized \data{7B} models will fit within the \tool{RTX~3050}'s \data{4.0~GB} VRAM constraint; their FP16 base models will fail with out-of-memory errors.
+\end{itemize}
+
+The measurement infrastructure used \tool{nvidia-smi} for GPU power (sampled every \data{100~ms}), \tool{psutil} for battery drain, and \tool{llama.cpp} + \tool{Ollama} for inference deployment.
+
+The 7th semester submission was a formal work-in-progress -- the experimental framework was designed and validated conceptually, but actual test execution was planned for the following semester.
+
+\section{What the 7th Semester Revealed}
+\label{sec:7th_findings}
+
+Even without full execution, the 7th semester work established something important. The research framework itself proved a gap in the literature: nobody had systematically compared \tool{SLM} inference performance, energy efficiency, and quantization accuracy on the specific hardware configurations students and low-budget researchers actually own.
+
+Existing SLM benchmarks at the time focused on server GPUs or high-end consumer cards (\tool{RTX 4080}, \tool{RTX 4090}). The \tool{RTX 3050} (\data{4.0~GB} VRAM) -- probably the most common student GPU in India and many developing countries -- was basically invisible in the literature.
+
+The 7th semester also made one thing clear by absence: text-to-text was only half the story. By late 2024, text-to-image models had exploded. \tool{Midjourney}, \tool{DALL-E}, \tool{Adobe Firefly}, \tool{Stable Diffusion}. Every one of these services was cloud-hosted. Every one made the same implicit assumption: \highlight{you need serious hardware for image generation. Budget laptops cannot do it.} That assumption had never been tested with actual hardware measurements on \data{4.0~GB} VRAM devices.
+
+\section{The Gap That Became the 8th Semester}
+\label{sec:gap_to_8th}
+
+The transition from 7th to 8th semester was not a pivot -- it was a direct extension. We had the same \tool{RTX~3050} (\data{4.0~GB} VRAM), the same benchmarking mindset (measure everything at \data{100~ms} resolution), and the same \focus{Green AI} motivation.
+
+We chose \tool{Stable Diffusion 1.5} for the same reason we chose \tool{SLMs}: it is the most accessible open-source option within the hardware constraint. Newer models like \tool{SDXL} need at least \data{8.0~GB} VRAM minimum. \tool{SD~1.5} is also the most fine-tuned foundation model in the community -- thousands of variants exist on \tool{HuggingFace} and \tool{Civitai}.
+
+\end{multicols}
+
+\begin{table}[h!]
+\centering
+\caption{Research Evolution Across Two Semesters}
+\label{tab:evolution}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{3cm}|X|X|}
+\hline
+\textbf{Aspect}      & \textbf{7th Semester}           & \textbf{8th Semester} \\ \hline
+Modality             & Text-to-Text (\tool{SLMs})      & Text-to-Image (\tool{SD 1.5}) \\ \hline
+Models               & \data{7} SLMs (\data{1B--8B} params)   & \data{3} fine-tuned SD 1.5 variants \\ \hline
+Hardware Focus       & \tool{RTX 3050}, \tool{4060}, \tool{M2}, \tool{Iris Xe} & \tool{RTX 3050} (\data{4.0~GB} VRAM) only \\ \hline
+Key Metrics          & tokens/sec, tokens/watt, VRAM   & latency/image, Wh/image, °C \\ \hline
+Status               & Framework designed (WIP)        & Full execution, complete results \\ \hline
+Green AI Angle       & Energy per token                & Energy per image \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{multicols}{2}
+
+\section{Why This Progression Matters}
+\label{sec:why_matters}
+
+We think of both semesters as one continuous research thread. The 7th semester asked if the problem of cloud dependency is worth solving on consumer hardware -- and established that yes, it is, and here is how to measure it properly. The 8th semester executed the full protocol on the harder problem.
+
+Images are computationally heavier than text tokens. Generating one \data{512$\times$512} image takes \data{9--14} seconds and consumes \data{0.118~Wh} of energy on the \tool{RTX~3050}. That's not a single token -- that's a sustained GPU workload running at near-full power for over \data{9} seconds, repeated \data{246} times. If we could prove image generation works on \data{4.0~GB} VRAM and stays thermally stable and energy efficient, that result would be meaningful for the hundreds of millions of users with budget hardware globally.
+
+\highlight{The RTX~3050 was our constant across both semesters. Everything else evolved.}
+
+\end{multicols}
